@@ -24,7 +24,7 @@ use function Livewire\on;
 #[ExtensionMeta(
     name: 'Reviews',
     description: 'What people who paid say about your products, with your answers. Honest: a bad opinion is no reason to hide one.',
-    version: '1.0.0',
+    version: '1.0.1',
     author: 'Bloxent by Zrzur',
     url: 'https://github.com/bloxent/paymenter-reviews',
     icon: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiBmaWxsPSJub25lIj48cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSIxMDgiIGhlaWdodD0iODQiIHJ4PSIxNiIgZmlsbD0iIzhFODdFMCIvPjxwYXRoIGQ9Ik0zMCA5MFYxMDlMNTIgOTBaIiBmaWxsPSIjOEU4N0UwIiBzdHJva2U9IiM4RTg3RTAiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik02NCAyNUw3Mi41MDAgNDIuNTAwTDkxLjUwMCA0NUw3Ny41MDAgNTguNTAwTDgxIDc3LjUwMEw2NCA2OC41MDBMNDcgNzcuNTAwTDUwLjUwMCA1OC41MDBMMzYuNTAwIDQ1TDU1LjUwMCA0Mi41MDBaIiBmaWxsPSIjRjJBQjYyIiBzdHJva2U9IiNGMkFCNjIiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==',
