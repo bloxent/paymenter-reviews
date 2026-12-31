@@ -1,0 +1,5 @@
+<div class="bx-stack" style="gap: .75rem">
+    <div class="bx-row"><b style="font-size: 2rem; line-height: 1">{{ \Illuminate\Support\Number::format($sum['average'], 1, locale: app()->getLocale() === 'ar' ? 'ar-u-nu-latn' : app()->getLocale()) }}</b><div class="bx-stack" style="gap: .2rem">@include('bxreviews::stars', ['stars' => $sum['average']])<span class="bx-quiet">{{ __('bxreviews::t.count', ['count' => $sum['count']]) }}</span></div></div>
+    <div class="bx-stack" style="gap: .35rem">@foreach ($sum['each'] as $stars => $many) <div class="bx-row" style="flex-wrap: nowrap; gap: .6rem"><span class="bx-quiet" style="width: 1ch">{{ $stars }}</span><div class="bx-bar" style="flex: 1; --part: {{ $sum['count'] ? round($many / $sum['count'] * 100) : 0 }}%"><i></i></div><span class="bx-quiet" style="min-width: 3ch; text-align: end">{{ $many }}</span></div> @endforeach</div>
+    <p class="bx-quiet">{{ __('bxreviews::t.honest') }}@if ($sum['kept_back']) {{ __('bxreviews::t.kept_back', ['count' => $sum['kept_back']]) }}@endif</p>
+</div>
