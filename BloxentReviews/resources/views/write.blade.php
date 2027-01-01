@@ -14,5 +14,11 @@
         @if ($old?->state === 'waiting') <p class="bx-state is-wait">{{ __('bxreviews::t.waits') }}</p> @endif
         <div class="bx-row"><div class="bx-fit"><x-button.primary type="submit" wire:loading.attr="disabled">{{ __($old ? 'bxreviews::t.change' : 'bxreviews::t.send') }}</x-button.primary></div>@if ($old) <button type="button" class="bx-link" wire:click="drop" wire:confirm="{{ __('bxreviews::t.drop_sure') }}">{{ __('bxreviews::t.drop') }}</button> @endif</div>
     </form>
+    @if ($old && $old->state !== 'hidden' && ($places = \Paymenter\Extensions\Others\BloxentReviews\Reviews::places()))
+    <section class="bx-box bx-stack bx-text" style="width: 100%"><div class="bx-stack is-close"><h2 class="bx-head">{{ __('bxreviews::t.elsewhere') }}</h2><p class="bx-quiet">{{ __('bxreviews::t.elsewhere_about') }}</p></div>
+        <ul class="bx-list">@foreach ($places as $name => $link) <li class="bx-row is-apart"><bdi>{{ $name }}</bdi><a class="bx-link" href="{{ $link }}" target="_blank" rel="noopener nofollow">{{ __('bxreviews::t.open') }}</a></li> @endforeach</ul>
+        @if ($old->text) <div x-data="{ done: false }"><button type="button" class="bx-link" x-on:click="navigator.clipboard?.writeText(@js($old->text)).then(() => done = true)"><span x-show="! done">{{ __('bxreviews::t.copy') }}</span><span x-show="done" x-cloak>{{ __('bxreviews::t.copied') }}</span></button></div> @endif
+    </section>
+    @endif
     @endif
 </div>

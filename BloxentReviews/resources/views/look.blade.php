@@ -9,5 +9,7 @@
 .bx-pick label:hover, .bx-pick label:hover ~ label, .bx-pick label:has(input:checked), .bx-pick label:has(input:checked) ~ label { color: var(--bx-go, var(--color-primary)); }
 .bx-pick label:active { transform: scale(.9); }
 .bx-pick label:has(input:focus-visible) { outline: 2px solid var(--color-primary); outline-offset: 2px; border-radius: .25rem; }
+.bxr-help { display: inline-flex; gap: .5rem; align-items: center; padding: .4rem .8rem; border: 1px solid var(--bx-line); border-radius: var(--bx-small); background: var(--bx-in); color: inherit; font: inherit; font-size: .875rem; cursor: pointer; transition: border-color .12s, transform .12s; }
+.bxr-help:hover, .bxr-help[aria-pressed=true] { border-color: var(--bx-go, var(--color-primary)); } .bxr-help:active { transform: scale(.96); }
 </style>
 @endonce

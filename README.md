@@ -9,9 +9,12 @@ What people who paid say about your products, with your answers. By Bloxent, par
 - **Only real customers.** Somebody can write when they paid for a product and had it for some days. Your own team cannot.
 - **One for each product**, one to five stars, with or without words. People can change or remove theirs at any time.
 - **Under every product**, on the start page if you like, and all together on a page of their own with filters.
+- **Was it helpful?** Everybody with an account can say so once, and the page can show the most helpful first. Nobody can vote for their own.
+- **For how long they had it** stands beside each review, counted from the day they bought.
+- **Other places to write**, such as Trustpilot or Google: up to four links, shown to everybody who wrote here, with a button that copies their words. People with one star see them too, because asking only happy customers breaks the rules of these places.
 - **Your answer** stands under a review for everybody.
 - **Honest.** The newest stand first, whatever their stars. You can keep one back only for a reason (insults, private data, advertising, something else than the product, the law), and the page says how many were kept back.
-- Your dashboard asks people whose product has no review yet. No letters are sent.
+- Your dashboard asks people whose product has no review yet. No letters are sent. If you want one, [Rules](https://github.com/bloxent/paymenter-rules) can write it some days after a purchase.
 - Stars for search engines, seven languages, and it looks like your theme. With Bloxent Roost it takes every design.
 
 <!-- pictures -->
@@ -22,6 +25,12 @@ What people who paid say about your products, with your answers. By Bloxent, par
 Only people who paid can write. Bad opinions are shown too.
 
 ![The reviews of a shop](art/page.webp)
+
+### Write, and say it elsewhere too
+
+Everybody who wrote sees the links to other places, whatever they said.
+
+![The page for writing a review](art/write.webp)
 
 ### Answer them
 

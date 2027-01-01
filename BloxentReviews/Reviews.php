@@ -6,14 +6,17 @@ use App\Models\Product;
 use App\Models\Service;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
 use Paymenter\Extensions\Others\BloxentReviews\Models\Review;
+use Paymenter\Extensions\Others\BloxentReviews\Models\Vote;
 
 /** Who may write, what is shown, and what it adds up to. */
 class Reviews
 {
-    /** @var array{days:int, look:bool, home:int, ask:bool} */
-    public static array $set = ['days' => 7, 'look' => false, 'home' => 3, 'ask' => true];
+    /** @var array{days:int, look:bool, home:int, ask:bool, places:string} */
+    public static array $set = ['days' => 7, 'look' => false, 'home' => 3, 'ask' => true, 'places' => ''];
 
     /** Services that were paid for and had their days. The team of a shop does not judge itself. */
     private static function had(User $user): Builder
@@ -57,9 +60,43 @@ class Reviews
         if ($old && $review->isDirty('text')) {
             $review->fill(['answer' => null, 'answered_at' => null]);
         }
+        $since = self::had($user)->where('product_id', $product->id)->min('created_at');
+        $review->had_days = $since ? max(0, (int) Carbon::parse($since)->diffInDays(now())) : null;
         $review->save();
 
         return $review;
+    }
+
+    /** Once for each person, and again to take it back. Nobody helps themself. @return array{on: bool, count: int} */
+    public static function helpful(User $user, Review $review): array
+    {
+        if ($review->state !== 'shown' || $review->user_id === $user->id) {
+            throw new Refused('not_yours');
+        }
+        $on = ! Vote::where(['review_id' => $review->id, 'user_id' => $user->id])->delete();
+        $on && Vote::insertOrIgnore(['review_id' => $review->id, 'user_id' => $user->id, 'created_at' => now()]);
+
+        return ['on' => $on, 'count' => $review->votes()->count()];
+    }
+
+    /** What the list needs beside each review. */
+    public static function ready(Builder $query): Builder
+    {
+        return $query->where('state', 'shown')->withCount('votes')->withExists(['votes as mine' => fn (Builder $one) => $one->where('user_id', Auth::id() ?? 0)]);
+    }
+
+    /** Other places to write, for everybody who wrote here, whatever they said. @return array<string, string> name => link */
+    public static function places(): array
+    {
+        $all = [];
+        foreach (preg_split('/\R/', self::$set['places'] ?? '') ?: [] as $line) {
+            [$name, $link] = array_map(trim(...), explode('|', $line, 2)) + ['', ''];
+            if ($name !== '' && filter_var($link, FILTER_VALIDATE_URL) && str_starts_with(strtolower($link), 'https://')) {
+                $all[mb_substr($name, 0, 40)] = $link;
+            }
+        }
+
+        return array_slice($all, 0, 4, true);
     }
 
     /** @return array{count:int, average:float, each:array<int, int>, kept_back:int} */

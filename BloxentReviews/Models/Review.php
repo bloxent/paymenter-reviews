@@ -6,6 +6,7 @@ use App\Models\Product;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /** What somebody who paid for a product says about it. */
 class Review extends Model
@@ -18,6 +19,11 @@ class Review extends Model
     protected $guarded = [];
 
     protected $casts = ['stars' => 'integer', 'answered_at' => 'datetime', 'written_at' => 'datetime'];
+
+    public function votes(): HasMany
+    {
+        return $this->hasMany(Vote::class);
+    }
 
     public function product(): BelongsTo
     {
